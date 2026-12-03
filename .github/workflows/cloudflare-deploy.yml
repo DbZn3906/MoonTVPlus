@@ -26,7 +26,13 @@ jobs:
           node-version: '24'
 
       - name: Install pnpm
-        run: npm install -g pnpm@10.14.0
+        shell: bash
+        run: |
+          npm install -g pnpm@10.14.0
+          pnpm config set global-bin-dir "$HOME/.local/share/pnpm"
+          mkdir -p "$HOME/.local/share/pnpm"
+          echo "PNPM_HOME=$HOME/.local/share/pnpm" >> $GITHUB_ENV
+          echo "$HOME/.local/share/pnpm" >> $GITHUB_PATH
 
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
